@@ -1,0 +1,125 @@
+{
+  "label_strategy": "sla",
+  "sla_base_min": 15,
+  "sla_per_km_min": 4,
+  "sla_tolerance": 0.2,
+  "late_rate": 0.09320896671579734,
+  "n_late": 4237,
+  "n_total": 45457,
+  "feature_cols": [
+    "distance_km",
+    "order_hour",
+    "day_of_week",
+    "delivery_person_age",
+    "delivery_person_ratings",
+    "vehicle_condition",
+    "multiple_deliveries",
+    "traffic",
+    "weather",
+    "type_of_order",
+    "type_of_vehicle",
+    "festival",
+    "city",
+    "is_weekend",
+    "is_rush_hour"
+  ],
+  "numeric_features": [
+    "distance_km",
+    "order_hour",
+    "day_of_week",
+    "delivery_person_age",
+    "delivery_person_ratings",
+    "vehicle_condition",
+    "multiple_deliveries"
+  ],
+  "ordinal_features": [
+    "traffic"
+  ],
+  "categorical_features": [
+    "weather",
+    "type_of_order",
+    "type_of_vehicle",
+    "festival",
+    "city",
+    "is_weekend",
+    "is_rush_hour"
+  ],
+  "primary_model": "hist_gbm",
+  "best_params": {
+    "clf__min_samples_leaf": 20,
+    "clf__max_iter": 200,
+    "clf__max_depth": null,
+    "clf__learning_rate": 0.1,
+    "clf__l2_regularization": 1.0
+  },
+  "cv_score": 0.5854382931993487,
+  "selection_metric": "f1",
+  "test_metrics_baselines": {
+    "dummy_most_frequent": {
+      "accuracy": 0.906841179058513,
+      "precision_late": 0.0,
+      "recall_late": 0.0,
+      "f1_late": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.09315882094148702
+    },
+    "logreg": {
+      "accuracy": 0.8792344918609767,
+      "precision_late": 0.4296918767507003,
+      "recall_late": 0.9055489964580874,
+      "f1_late": 0.5828267477203647,
+      "roc_auc": 0.9621653279186771,
+      "pr_auc": 0.7687523161293366
+    }
+  },
+  "test_metrics_main": {
+    "accuracy": 0.8806643202815662,
+    "precision_late": 0.4320776255707763,
+    "recall_late": 0.8937426210153483,
+    "f1_late": 0.5825317429780685,
+    "roc_auc": 0.9585326300580724,
+    "pr_auc": 0.746594286035029
+  },
+  "decision_threshold": 0.7100000000000002,
+  "random_seed": 42,
+  "created_at": "2026-06-24T17:06:28+00:00",
+  "test_metrics_main_tuned": {
+    "accuracy": 0.9147602287725473,
+    "precision_late": 0.5279937791601866,
+    "recall_late": 0.8016528925619835,
+    "f1_late": 0.6366619784341303,
+    "roc_auc": 0.9585326300580724,
+    "pr_auc": 0.746594286035029
+  },
+  "test_metrics_main_default": {
+    "accuracy": 0.8806643202815662,
+    "precision_late": 0.4320776255707763,
+    "recall_late": 0.8937426210153483,
+    "f1_late": 0.5825317429780685,
+    "roc_auc": 0.9585326300580724,
+    "pr_auc": 0.746594286035029
+  },
+  "calibration": {
+    "method": "isotonic",
+    "chosen": "calibrated",
+    "brier_original": 0.08161210163327118,
+    "brier_calibrated": 0.04228065910982751,
+    "brier_final": 0.04228065910982751
+  },
+  "bootstrap_ci": {
+    "roc_auc": {
+      "point": 0.9591343327822738,
+      "ci95": [
+        0.9544404049562841,
+        0.963732136880437
+      ]
+    },
+    "f1": {
+      "point": 0.6419919246298789,
+      "ci95": [
+        0.6114487924978572,
+        0.6708016818260727
+      ]
+    }
+  }
+}
